@@ -1,0 +1,27 @@
+import { type ClassValue, clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export function generateQuoteNumber(): string {
+  return `QT-${Date.now().toString().slice(-6)}`;
+}
+
+export function generateOrderNumber(): string {
+  return `SO-${Date.now().toString().slice(-6)}`;
+}
+
+export function formatCurrency(amount: number | string): string {
+  const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  }).format(numAmount);
+}
+
+export function formatDate(date: Date | string): string {
+  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  return new Intl.DateTimeFormat('en-US').format(dateObj);
+}
